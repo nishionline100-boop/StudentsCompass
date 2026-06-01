@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentCompass | Finance & Law for Young People</title>
+  <meta
+    name="description"
+    content="StudentCompass helps young people understand money, contracts, scams, and smart financial decisions."
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+
+    .site-header,
+    main,
+    .site-footer {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      padding-bottom: 20px;
+    }
+
+    .section {
+      padding: 60px 0 20px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-heading {
+      margin-bottom: 24px;
+    }
+
+    .section-label,
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #4f46e5;
+      margin-bottom: 8px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+      color: #111827;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #111827;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #4f46e5;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: #111827;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 40px 0 30px;
+    }
+
+    .hero-description {
+      max-width: 680px;
+      font-size: 1.08rem;
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: #4f46e5;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #111827;
+      border: 1px solid #d1d5db;
+    }
+
+    .hero-card {
+      background: white;
+      padding: 26px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .hero-card ul {
+      margin-top: 14px;
+      padding-left: 18px;
+    }
+
+    .hero-card li {
+      margin-bottom: 10px;
+      color: #374151;
+    }
+
+    .card,
+    .info-card,
+    .article-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .card {
+      padding: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-card,
+    .article-card {
+      padding: 22px;
+    }
+
+    .info-card p,
+    .article-card p,
+    .card p,
+    .article-content li {
+      color: #4b5563;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 14px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #4f46e5;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    .article-content {
+      max-width: 800px;
+    }
+
+    .article-content p {
+      margin-bottom: 18px;
+    }
+
+    .article-content h2 {
+      margin-top: 28px;
+    }
+
+    .article-content ul {
+      padding-left: 20px;
+      margin-bottom: 18px;
+    }
+
+    .article-content li {
+      margin-bottom: 10px;
+    }
+
+    .site-footer {
+      padding: 50px 0 30px;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    .back-top {
+      margin-top: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+        position: absolute;
+        top: 72px;
+        right: 0;
+        width: 220px;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        z-index: 10;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar">
+      <a href="#top" class="logo">StudentCompass</a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Finance + Law for Young People</p>
+        <h1>Making money and legal decisions easier to understand.</h1>
+        <p class="hero-description">
+          StudentCompass breaks down student finance, contracts, scams,
+          budgeting, and everyday money decisions in a simple and practical way.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#articles" class="btn btn-primary">Read Articles</a>
+          <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>What we help with</h2>
+        <ul>
+          <li>Understanding student loans</li>
+          <li>Spotting online financial scams</li>
+          <li>Explaining contracts in plain English</li>
+          <li>Building better money habits</li>
+        </ul>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section" id="about">
+      <div class="section-heading">
+        <p class="section-label">About</p>
+        <h2>Why StudentCompass exists</h2>
+      </div>
+
+      <div class="card">
+        <p>
+          StudentCompass is a student-led project focused on helping young
+          people understand the financial and legal decisions that affect their
+          lives. From subscriptions and contracts to budgeting and scams, we
+          want to make complicated topics feel clear, useful, and accessible.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-label">Topics</p>
+        <h2>Explore our key areas</h2>
+      </div>
+
+      <div class="grid">
+        <article class="info-card">
+          <h3>Student Finance</h3>
+          <p>
+            Learn the basics of loans, university costs, repayment, and how to
+            make informed choices.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Contracts</h3>
+          <p>
+            Understand the terms behind subscriptions, phone plans, housing, and
+            other agreements before signing.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Scams</h3>
+          <p>
+            Find out how online scams work, what warning signs to watch for, and
+            how to protect yourself.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Money Skills</h3>
+          <p>
+            Build confidence with budgeting, saving, spending, and smarter daily
+            financial decisions.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="section-heading">
+        <p class="section-label">Articles</p>
+        <h2>Start here</h2>
+      </div>
+
+      <div class="grid">
+        <article class="article-card">
+          <span class="tag">Guide</span>
+          <h3>What Students Should Know Before Taking on Debt</h3>
+          <p>
+            A beginner-friendly look at borrowing, repayments, and how debt can
+            affect your future choices.
+          </p>
+          <a href="#article-debt" class="text-link">Read article →</a>
+        </article>
+
+        <article class="article-card">
+          <span class="tag">Explainer</span>
+          <h3>How Subscription Contracts Catch People Out</h3>
+          <p>
+            Learn why automatic renewals, hidden terms, and cancellation rules
+            matter more than most people realise.
+          </p>
+          <a href="#article-contracts" class="text-link">Read article →</a>
+        </article>
+
+        <article class="article-card">
+          <span class="tag">Awareness</span>
+          <h3>How to Spot Fake Investing Advice Online</h3>
+          <p>
+            A practical introduction to online red flags, unrealistic claims,
+            and common scam tactics.
+          </p>
+          <a href="#article-investing" class="text-link">Read article →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="article-debt">
+      <div class="section-heading">
+        <p class="section-label">Guide</p>
+        <h2>What Students Should Know Before Taking on Debt</h2>
+      </div>
+
+      <article class="card article-content">
+        <p>
+          Debt is not always bad, but it should always be understood before it
+          is taken on. Many students borrow money without fully understanding
+          how repayment works, how interest can build, or how debt can affect
+          future choices.
+        </p>
+
+        <h2>Why people take on debt</h2>
+        <p>
+          Students may borrow for university, living costs, emergencies, or
+          large purchases. Sometimes this is necessary, but borrowing should be
+          based on clear thinking rather than pressure or confusion.
+        </p>
+
+        <h2>Questions to ask first</h2>
+        <ul>
+          <li>How much am I borrowing in total?</li>
+          <li>When will I need to start repaying it?</li>
+          <li>Will interest be added?</li>
+          <li>What happens if I cannot repay quickly?</li>
+          <li>Is there a cheaper alternative?</li>
+        </ul>
+
+        <h2>Why this matters</h2>
+        <p>
+          Even manageable debt can reduce flexibility later. It can affect
+          saving, spending, and confidence in making future financial decisions.
+          Understanding the terms early helps avoid regret later.
+        </p>
+
+        <a href="#articles" class="text-link back-top">← Back to articles</a>
+      </article>
+    </section>
+
+    <section class="section" id="article-contracts">
+      <div class="section-heading">
+        <p class="section-label">Explainer</p>
+        <h2>How Subscription Contracts Catch People Out</h2>
+      </div>
+
+      <article class="card article-content">
+        <p>
+          Subscription services often look cheap and convenient at first, but
+          the contract behind them can be more important than the headline
+          price. Small terms can create bigger costs later.
+        </p>
+
+        <h2>Common problems</h2>
+        <ul>
+          <li>Automatic renewals</li>
+          <li>Difficult cancellation processes</li>
+          <li>Trial periods that convert into paid plans</li>
+          <li>Price changes hidden in terms and conditions</li>
+        </ul>
+
+        <h2>What to check before agreeing</h2>
+        <p>
+          Always look at how long the agreement lasts, how cancellation works,
+          whether payments renew automatically, and whether there are any extra
+          charges.
+        </p>
+
+        <h2>Why young people get caught out</h2>
+        <p>
+          Many people click through terms quickly because the price seems small.
+          But several small subscriptions can add up, and confusing legal
+          wording makes it easy to miss important details.
+        </p>
+
+        <a href="#articles" class="text-link back-top">← Back to articles</a>
+      </article>
+    </section>
+
+    <section class="section" id="article-investing">
+      <div class="section-heading">
+        <p class="section-label">Awareness</p>
+        <h2>How to Spot Fake Investing Advice Online</h2>
+      </div>
+
+      <article class="card article-content">
+        <p>
+          The internet is full of financial advice, but not all of it is honest,
+          responsible, or informed. Some content is misleading, and some of it
+          is designed to exploit people quickly.
+        </p>
+
+        <h2>Common red flags</h2>
+        <ul>
+          <li>Promises of guaranteed returns</li>
+          <li>Pressure to act immediately</li>
+          <li>Claims that something is risk-free</li>
+          <li>Luxury lifestyle marketing used as proof</li>
+          <li>Advice with no explanation of downside or risk</li>
+        </ul>
+
+        <h2>Why this works</h2>
+        <p>
+          People are often drawn to certainty, speed, and the fear of missing
+          out. Scammers and misleading influencers understand this and design
+          their messaging around emotion rather than evidence.
+        </p>
+
+        <h2>A better approach</h2>
+        <p>
+          Good financial decision-making usually involves patience, research,
+          scepticism, and an understanding of risk. If something sounds too easy
+          or too perfect, it usually deserves more scrutiny.
+        </p>
+
+        <a href="#articles" class="text-link back-top">← Back to articles</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>StudentCompass</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    }
+  </script>
+</body>
+</html>
